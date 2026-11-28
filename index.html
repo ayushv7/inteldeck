@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#020814" />
+  <meta name="description" content="1 Million Minds — an interactive AI PC retail experience: play, take the quiz, get your personalised Intel Core Ultra recommendation." />
+  <title>AI PC Quest · 1 Million Minds</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AI PC Quest · Find your Intel AI laptop" />
+  <meta property="og:description" content="Race, play two quick AI minigames and get a personal Intel® Core™ Ultra laptop pick in 2 minutes. A 1 Million Minds retail kiosk." />
+  <meta property="og:image" content="https://ayushv7.github.io/IntelXP/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/chip-ultra7.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="preload" href="fonts/PressStart2P-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/minigames.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./js/vendor/three/build/three.module.js",
+        "three/addons/": "./js/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Global kiosk control (hidden in-game) -->
+  <div class="kiosk-bar">
+    <button class="icon-btn" id="btn-sound" aria-label="Mute sound" title="Sound on">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" fill="none" stroke="currentColor" stroke-width="2" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="cross" fill="none" stroke="currentColor" stroke-width="2" d="M16 9l5 6M21 9l-5 6"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-fullscreen" aria-label="Toggle fullscreen" title="Fullscreen">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    </button>
+  </div>
+
+  <main id="app">
+
+    <!-- 1. LANDING ======================================================= -->
+    <section class="screen pixel active" id="screen-landing" data-screen="landing">
+      <canvas class="pixel-stars" id="pixel-stars" aria-hidden="true"></canvas>
+      <div class="landing-inner">
+        <img class="landing-logo" src="assets/intel-com-brandmark.svg" alt="Intel" width="160" height="63" />
+        <h1 class="pixel-title"><span class="t1">AI</span><span class="t1">PC</span><span class="t2">QUEST</span></h1>
+        <button class="hex-btn hex-xl pulse" data-action="enter">ENTER EXPERIENCE</button>
+      </div>
+      <p class="brand-foot">1 MILLION MINDS</p>
+    </section>
+
+    <!-- 2. GAME SELECTION ================================================= -->
+    <section class="screen pixel" id="screen-select" data-screen="select">
+      <button class="corner-btn" data-action="home" aria-label="Back to start" title="Back to start">◀</button>
+      <div class="select-inner">
+        <h2 class="pixel-h2">See how Intel AI PCs can upgrade how you use your computer!</h2>
+        <div class="mission-row">
+          <button class="hex-card mission bounce b1" data-action="play-gaming">
+            <span class="mission-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path d="M14 22h36a10 10 0 0 1 10 10v6a8 8 0 0 1-14 5l-4-5H22l-4 5a8 8 0 0 1-14-5v-6a10 10 0 0 1 10-10z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18 28v10M13 33h10" stroke="currentColor" stroke-width="3"/><circle cx="44" cy="30" r="2.5" fill="currentColor"/><circle cx="50" cy="36" r="2.5" fill="currentColor"/></svg>
+            </span>
+            <span class="mission-name">GAMING</span>
+            <span class="mission-tag play">PLAY</span>
+            <span class="done-badge">✔ DONE</span>
+          </button>
+          <button class="hex-card mission bounce b2" data-action="play-work">
+            <span class="mission-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><rect x="8" y="20" width="48" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 20v-6h16v6M8 34h48" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+            </span>
+            <span class="mission-name">WORK</span>
+            <span class="mission-tag play">PLAY</span>
+            <span class="done-badge">✔ DONE</span>
+          </button>
+          <button class="hex-card mission bounce b3" data-action="play-learning">
+            <span class="mission-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path d="M4 24 32 12l28 12-28 12z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 30v12c0 4 8 8 16 8s16-4 16-8V30M60 24v14" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+            </span>
+            <span class="mission-name">LEARNING</span>
+            <span class="mission-tag play">PLAY</span>
+            <span class="done-badge">✔ DONE</span>
+          </button>
+        </div>
+        <div class="next-wrap">
+          <button class="hex-btn hex-lg next-btn locked" id="btn-next" data-action="next">
+            <span class="lock-ico" aria-hidden="true">🔒</span><span class="next-label">NEXT</span>
+          </button>
+          <p class="next-hint" id="next-hint">Complete a mission to unlock</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. GAMING (3D racing) ============================================= -->
+    <section class="screen pixel game-screen" id="screen-game" data-screen="game">
+      <div id="game-root" class="game-root">
+        <canvas id="game-canvas"></canvas>
+        <canvas id="game-canvas-2d" class="canvas-2d" hidden></canvas>
+
+        <!-- HUD: minimal, edge-anchored, no heavy panels -->
+        <div class="hud" id="hud" aria-live="off">
+          <div class="hud-tl">
+            <button class="corner-btn game-exit" data-action="exit-game" aria-label="Exit game" title="Exit">✕</button>
+            <div class="hud-system">
+              <div class="hud-system-name" id="hud-system">BASIC PC</div>
+              <div class="upgrade-slots">
+                <span class="slot" data-slot="0" title="Increased frame rate">FPS</span>
+                <span class="slot" data-slot="1" title="AI Upscaling">XeSS</span>
+                <span class="slot" data-slot="2" title="Reduced lag">LAG</span>
+              </div>
+            </div>
+          </div>
+          <div class="hud-progress">
+            <div class="bar progress"><i id="hud-progress-bar"></i><b class="cp" style="left:var(--cp1)"></b><b class="cp" style="left:var(--cp2)"></b><b class="cp" style="left:var(--cp3)"></b></div>
+          </div>
+          <div class="hud-tr hud-fps">
+            <b id="hud-fps">--</b><span>FPS</span><em id="hud-fpsmode">SIMULATED</em>
+          </div>
+          <div class="hud-bl hud-speed"><b id="hud-speed">0</b><span>KM/H</span></div>
+          <div class="hud-br"><canvas id="minimap" width="120" height="120"></canvas></div>
+        </div>
+        <div class="boost-hint" id="boost-hint" aria-live="polite"><kbd class="bh-key"><b>⇧</b>SHIFT</kbd><span class="bh-text">PRESS SHIFT TO BOOST</span></div>
+        <canvas class="wipe" id="wipe" aria-hidden="true"></canvas>
+        <div class="flash" id="flash" aria-hidden="true"></div>
+
+        <!-- Touch controls (shown on touch screens only) -->
+        <div class="touch-controls" id="touch-controls">
+          <div class="tc-left">
+            <button class="tc-btn" data-key="left" aria-label="Steer left">◀</button>
+            <button class="tc-btn" data-key="right" aria-label="Steer right">▶</button>
+          </div>
+          <div class="tc-right">
+            <button class="tc-btn tc-small" data-key="brake" aria-label="Brake">BRAKE</button>
+            <button class="tc-btn tc-boost" data-key="boost" aria-label="Boost">BOOST</button>
+          </div>
+        </div>
+        <div class="rotate-overlay" aria-live="polite"><div class="rot-phone" aria-hidden="true"></div><p>Rotate your phone</p></div>
+
+        <!-- Overlays -->
+        <div class="game-overlay" id="game-tutorial">
+          <div class="hex-card overlay-card">
+            <h3 class="ov-title">You start with a normal computer.</h3>
+            <p class="ov-text">Collect <span class="coin-word">coins</span> to unlock AI PC features!</p>
+            <p class="controls-line"><kbd>W</kbd> gas · <kbd>A</kbd><kbd>D</kbd> steer · <kbd>SHIFT</kbd> boost</p>
+            <div class="countdown-bar"><i id="tutorial-bar"></i></div>
+          </div>
+        </div>
+
+        <div class="upgrade-toast" id="upgrade-toast" aria-live="polite">
+          <div class="ut-head">UPGRADE ACQUIRED!</div>
+          <div class="ut-name" id="ut-name">INCREASED FRAME RATE</div>
+          <div class="ut-desc" id="ut-desc"></div>
+        </div>
+        <div class="zone-toast" id="zone-toast"></div>
+        <div class="go-text" id="go-text">GO!</div>
+
+        <div class="game-overlay" id="game-results">
+          <div class="hex-card overlay-card results-card">
+            <h3 class="ov-title">Your PC just became an <span class="hl">AI PC</span></h3>
+            <div class="ba">
+              <figure><canvas id="res-before" width="320" height="180"></canvas><figcaption>BEFORE · BASIC PC</figcaption></figure>
+              <figure><canvas id="res-after" width="320" height="180"></canvas><figcaption>AFTER · AI PC</figcaption></figure>
+            </div>
+            <ul class="ticks"><li>Higher frame rate</li><li>AI upscaling</li><li>Reduced lag</li></ul>
+            <div class="lb" id="res-lb"></div>
+            <div class="btn-row">
+              <button class="hex-btn hex-sm ghost" data-action="race-again">↻ AGAIN</button>
+              <button class="hex-btn hex-md" data-action="finish-game">CONTINUE ▶</button>
+            </div>
+            <p class="ov-small disclaimer">Effects are simulated for demonstration, not benchmarks.</p>
+          </div>
+        </div>
+
+        <div class="game-overlay" id="game-error">
+          <div class="hex-card overlay-card">
+            <h3 class="ov-title">3D graphics couldn't start on this device.</h3>
+            <p class="ov-text small" id="game-error-msg">WebGL is unavailable or the 3D engine failed to load.</p>
+            <div class="btn-row"><button class="hex-btn hex-md" data-action="finish-game">CONTINUE ▶</button></div>
+          </div>
+        </div>
+
+        <div class="game-loading" id="game-loading"><div class="loader"></div><p>LOADING…</p></div>
+      </div>
+    </section>
+
+    <!-- 4. MINIGAMES (Work, Learning) ==================================  -->
+    <section class="screen pixel mini-screen" id="screen-work" data-screen="work"></section>
+    <section class="screen pixel mini-screen" id="screen-learning" data-screen="learning"></section>
+
+    <!-- 5. QUIZ =========================================================== -->
+    <section class="screen modern" id="screen-quiz" data-screen="quiz">
+      <button class="corner-btn" data-action="back-select" aria-label="Back" title="Back">◀</button>
+      <div class="modern-inner">
+        <h1 class="m-h1">What will you use your PC for?</h1>
+        <p class="m-sub">Pick all that apply</p>
+        <div class="quiz-grid" id="quiz-grid"></div>
+        <p class="quiz-msg" id="quiz-msg" aria-live="polite"></p>
+        <button class="hex-btn hex-lg" id="btn-finish" data-action="finish-quiz">NEXT ▶</button>
+      </div>
+    </section>
+
+    <!-- 5b. BUDGET ========================================================= -->
+    <section class="screen modern" id="screen-budget" data-screen="budget">
+      <button class="corner-btn" data-action="back-quiz" aria-label="Back" title="Back">◀</button>
+      <div class="modern-inner">
+        <h1 class="m-h1">What's your budget?</h1>
+        <p class="m-sub">Pick one, or type an amount</p>
+        <div class="quiz-grid budget-grid" id="budget-grid"></div>
+        <label class="budget-custom">Or enter an amount <span>₹</span><input id="budget-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="e.g. 90000" autocomplete="off" /></label>
+        <p class="quiz-msg" id="budget-msg" aria-live="polite"></p>
+        <button class="hex-btn hex-lg" data-action="finish-budget">FINISH ▶</button>
+      </div>
+    </section>
+
+    <!-- 6. CHIP: "Your AI processor" ================================= -->
+    <section class="screen modern" id="screen-rec" data-screen="rec">
+      <button class="corner-btn" data-action="back-budget" aria-label="Edit answers" title="Edit answers">◀</button>
+      <div class="modern-inner chip-inner">
+        <div class="chip-halo big"><img id="rec-chip-img" src="assets/chip-ultra7.svg" alt="" width="260" height="260" /></div>
+        <div class="chip-info">
+          <p class="kicker">YOUR AI PROCESSOR</p>
+          <h1 class="m-h1 chip-name" id="rec-name">Intel® Core™ Ultra</h1>
+          <p class="rec-tagline" id="rec-tagline"></p>
+          <p class="rec-tradeoff" id="rec-tradeoff" hidden></p>
+          <div class="stat-tiles" id="rec-tiles"></div>
+          <p class="fine" id="rec-batt-note">*Intel claim for Core Ultra Series 3; varies by laptop and use.</p>
+          <div class="ai-for-you"><p class="kicker">WHAT AI DOES FOR YOU</p><ul class="ai-feats" id="rec-ai"></ul><p class="fine">Copilot+ PC features. Availability varies by region and Windows update.</p></div>
+          <div class="btn-row">
+            <button class="hex-btn hex-lg" data-action="laptops">SEE RECOMMENDED LAPTOPS ▶</button>
+            <button class="hex-btn hex-md ghost" data-action="compare">HOW IT COMPARES</button>
+          </div>
+          <button class="text-btn specs-link" data-action="specs">Tech specs</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6b. LAPTOPS with this processor ================================= -->
+    <section class="screen modern" id="screen-laptops" data-screen="laptops">
+      <button class="corner-btn" data-action="back-rec" aria-label="Back" title="Back">◀</button>
+      <div class="modern-inner lap-inner">
+        <h2 class="m-h2" id="lap-title">Laptops with this processor</h2>
+        <div class="lap-carousel">
+          <button class="lap-arrow prev" aria-label="Previous laptop">‹</button>
+          <div class="lap-cards" id="lap-cards" tabindex="0" aria-roledescription="carousel" aria-label="Recommended laptops"></div>
+          <button class="lap-arrow next" aria-label="Next laptop">›</button>
+        </div>
+        <div class="lap-dots" id="lap-dots"></div>
+        <p class="fine lap-fine">*Approx. price seen online, check in store</p>
+        <button class="hex-btn hex-lg" data-action="end">GET THIS LAPTOP ▶</button>
+      </div>
+    </section>
+
+    <!-- 7. COMPARISON ===================================================== -->
+    <section class="screen modern" id="screen-compare" data-screen="compare">
+      <button class="corner-btn" data-action="back-rec" aria-label="Back" title="Back">◀</button>
+      <div class="modern-inner cmp-inner">
+        <h2 class="cmp-title" id="cmp-title">Intel AI laptop vs a competitor laptop</h2>
+        <div class="cmp-table" id="cmp-table"></div>
+        <p class="cmp-verdict" id="cmp-verdict"></p>
+        <p class="cmp-callout" id="cmp-callout"></p>
+        <div class="btn-row">
+          <button class="hex-btn hex-lg" data-action="laptops">SEE RECOMMENDED LAPTOPS ▶</button>
+          <button class="text-btn" data-action="sources">Sources</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. END: clear next step ========================================= -->
+    <section class="screen modern" id="screen-end" data-screen="end">
+      <div class="modern-inner end-inner">
+        <h1 class="m-h1 end-title">Thank you for shopping with us!</h1>
+        <div class="card end-card">
+          <div class="end-art" id="end-art"></div>
+          <div><p class="end-ask" id="end-ask"></p><p class="end-sku" id="end-sku"></p><p class="end-price" id="end-price"></p></div>
+          <figure class="end-qr"><div id="end-qr"></div><figcaption>Scan to keep it</figcaption></figure>
+        </div>
+        <p class="end-cta">Show this screen to a store associate.</p>
+        <button class="hex-btn hex-lg" data-action="restart">↻ RESTART</button>
+      </div>
+    </section>
+
+    <!-- Phone card opened from the end-screen QR (?result=<tier>&model=<sku>) -->
+    <section class="screen modern" id="screen-share" data-screen="share">
+      <div class="modern-inner share-inner">
+        <p class="kicker">MY AI PC PICK</p>
+        <div class="share-art" id="share-art"></div>
+        <h1 class="m-h1 share-model" id="share-model"></h1>
+        <p class="share-chip" id="share-chip"></p>
+        <p class="share-price" id="share-price"></p>
+        <p class="share-cta">Show this in store</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Attract mode: silent AI demo race behind the landing after 30 s idle -->
+  <div class="attract" id="attract" aria-hidden="true">
+    <p class="attract-title">AI PC QUEST</p>
+    <p class="attract-lap" id="attract-lap"></p>
+    <p class="attract-cta">TOUCH TO PLAY</p>
+    <ol class="lb-list attract-lb" id="attract-lb"></ol>
+  </div>
+
+  <!-- Tech specs bottom sheet -->
+  <div class="sheet-backdrop" id="specs-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet">
+      <button class="sheet-close" data-action="close-sheet" aria-label="Close">✕</button>
+      <h3 class="sheet-title" id="sheet-title">Tech specs</h3>
+      <div class="spec-grid" id="sheet-specs"></div>
+      <div class="role-row" id="sheet-roles"></div>
+      <p class="sheet-also" id="sheet-also"></p>
+    </div>
+  </div>
+
+  <!-- Sources overlay -->
+  <div class="sheet-backdrop" id="sources-sheet" role="dialog" aria-modal="true" aria-labelledby="sources-title">
+    <div class="sheet">
+      <button class="sheet-close" data-action="close-sheet" aria-label="Close">✕</button>
+      <h3 class="sheet-title" id="sources-title">Sources</h3>
+      <ul class="sources-list" id="sources-list"></ul>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" aria-live="polite"></div>
+
+  <script src="js/processors.js"></script>
+  <script src="js/laptops.js"></script>
+  <script src="js/boosthint.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/sfx.js"></script>
+  <script src="js/minis.js"></script>
+  <script src="js/mini-study.js"></script>
+  <script src="js/mini-work.js"></script>
+  <script src="js/race2d.js"></script>
+  <script src="js/vendor/qrcode/qrcode.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
